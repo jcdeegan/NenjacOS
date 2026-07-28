@@ -1,0 +1,488 @@
+/* ============================================================
+   NenjacOS — Shell: desktop, taskbar, launcher, tray,
+   notifications, boot, login, shutdown, screensaver
+   ============================================================ */
+
+#nj-root { position: fixed; inset: 0; overflow: hidden; }
+
+/* ============ DESKTOP ============ */
+#nj-desktop {
+  position: absolute; inset: 0 0 var(--taskbar-h) 0;
+  background-color: var(--nj-sky-2);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+/* subtle vignette so icons stay legible on any wallpaper */
+#nj-desktop::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 100% at 50% 0%, rgba(255,255,255,.10), rgba(0,20,45,.18) 100%);
+}
+
+#nj-icons {
+  position: absolute; inset: 0;
+  padding: 10px 6px;
+  display: flex; flex-direction: column; flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 2px;
+  z-index: 2;
+}
+.nj-dicon {
+  width: 88px; height: 92px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 7px 4px 5px;
+  border-radius: var(--r-md);
+  cursor: default;
+  text-align: center;
+  transition: background var(--t-fast), box-shadow var(--t-fast);
+}
+.nj-dicon .glyph {
+  width: 46px; height: 46px; flex: 0 0 46px;
+  display: grid; place-items: center;
+  filter: drop-shadow(0 3px 4px rgba(0,25,50,.45));
+  transition: transform var(--t-med) var(--ease-pop);
+}
+.nj-dicon .glyph img, .nj-dicon .glyph svg { max-width: 100%; max-height: 100%; object-fit: contain; }
+.nj-dicon .label {
+  font-size: var(--fs-sm); line-height: 1.25; color: #fff;
+  text-shadow: 0 1px 3px rgba(0,20,45,.95), 0 0 8px rgba(0,20,45,.7);
+  max-width: 100%;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; word-break: break-word;
+  padding: 1px 3px; border-radius: var(--r-xs);
+}
+.nj-dicon:hover { background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); }
+.nj-dicon:hover .glyph { transform: translateY(-2px) scale(1.06); }
+.nj-dicon.selected {
+  background: linear-gradient(180deg, rgba(120,190,245,.5), rgba(45,120,200,.45));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.6), var(--sh-2);
+}
+.nj-dicon.selected .label { background: rgba(20,70,130,.75); }
+
+/* ============ TASKBAR ============ */
+#nj-taskbar {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--taskbar-h);
+  display: flex; align-items: stretch; gap: 6px;
+  padding: 0 6px 0 0;
+  z-index: 5000;
+  background-color: var(--chrome-2);
+  background-image:
+    linear-gradient(180deg,
+      rgba(255,255,255,.50) 0%,
+      rgba(255,255,255,.14) 42%,
+      rgba(0,0,0,.10) 48%,
+      rgba(0,0,0,.22) 100%),
+    linear-gradient(180deg, var(--chrome-1), var(--chrome-2) 55%, var(--chrome-3));
+  box-shadow: 0 -1px 0 rgba(255,255,255,.55) inset, 0 -6px 18px rgba(6,32,58,.30);
+  border-top: 1px solid rgba(255,255,255,.35);
+}
+
+/* ---- Start button ("the Sun") ---- */
+#nj-start {
+  position: relative;
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 18px 0 12px;
+  margin: 3px 8px 3px 3px;
+  border-radius: var(--r-lg);
+  cursor: pointer;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg); font-weight: 700; font-style: italic;
+  letter-spacing: .01em;
+  text-shadow: 0 -1px 0 rgba(0,0,0,.45), 0 1px 4px rgba(0,0,0,.3);
+  background-color: var(--nj-grass-3);
+  background-image: var(--gloss-top), linear-gradient(180deg, var(--nj-grass-1), var(--nj-grass-2) 55%, var(--nj-grass-3));
+  box-shadow: var(--rim-full), var(--sh-2), 0 0 14px rgba(120,210,60,.35);
+  border: 1px solid rgba(255,255,255,.35);
+  transition: filter var(--t-fast), box-shadow var(--t-med);
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+#nj-start::after {
+  content: ""; position: absolute; left: 0; right: 0; top: -120%; height: 180%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,255,255,.55), rgba(255,255,255,0) 72%);
+  pointer-events: none;
+}
+#nj-start:hover { filter: brightness(1.12) saturate(1.08); box-shadow: var(--rim-full), var(--sh-3), 0 0 22px rgba(140,225,70,.6); }
+#nj-start.open { background-image: linear-gradient(180deg, var(--nj-grass-3), var(--nj-grass-2)); box-shadow: var(--sh-inset); }
+#nj-start .orb {
+  width: 24px; height: 24px; flex: 0 0 24px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, #fff 0 12%, rgba(255,255,255,.75) 20%, rgba(255,255,255,0) 55%),
+    conic-gradient(from 200deg, #ffe14d, #ffb020, #ff7a3d, #ffd23d, #ffe14d);
+  box-shadow: 0 0 10px rgba(255,200,60,.9), inset 0 -2px 4px rgba(160,80,0,.4), var(--rim-light);
+  z-index: 1;
+}
+#nj-start span { z-index: 1; }
+
+/* ---- Quick launch ---- */
+#nj-quicklaunch { display: flex; align-items: center; gap: 2px; padding: 0 6px; margin: 6px 0; flex: 0 0 auto;
+  border-left: 1px solid rgba(0,0,0,.22); border-right: 1px solid rgba(0,0,0,.22);
+  box-shadow: inset 1px 0 0 rgba(255,255,255,.22), inset -1px 0 0 rgba(255,255,255,.22); }
+#nj-quicklaunch .ql {
+  width: 26px; height: 26px; display: grid; place-items: center;
+  border-radius: var(--r-sm); cursor: pointer;
+  transition: background var(--t-fast), transform var(--t-fast);
+}
+#nj-quicklaunch .ql img { max-width: 19px; max-height: 19px; object-fit: contain; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
+#nj-quicklaunch .ql:hover { background: rgba(255,255,255,.28); transform: translateY(-1px); }
+
+/* ---- Task buttons ---- */
+#nj-tasks {
+  flex: 1 1 auto; min-width: 0;
+  display: flex; align-items: center; gap: 4px;
+  padding: 6px 4px;
+  overflow: hidden;
+}
+.nj-task {
+  display: flex; align-items: center; gap: 7px;
+  min-width: 0; max-width: 172px; flex: 0 1 172px;
+  height: 100%; padding: 0 10px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  color: #fff; font-size: var(--fs-md);
+  text-shadow: 0 -1px 0 rgba(0,0,0,.4);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,.06) 50%, rgba(0,0,0,.10));
+  border: 1px solid rgba(255,255,255,.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+  transition: background-color var(--t-fast), filter var(--t-fast);
+}
+.nj-task:hover { background-color: rgba(255,255,255,.22); }
+.nj-task.active {
+  background-color: rgba(0,0,0,.26);
+  background-image: linear-gradient(180deg, rgba(0,0,0,.18), rgba(255,255,255,.14));
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.4);
+  border-color: rgba(255,255,255,.34);
+}
+.nj-task.minimized { opacity: .78; font-style: italic; }
+.nj-task img { width: 17px; height: 17px; flex: 0 0 17px; object-fit: contain; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
+.nj-task .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nj-task.flash { animation: taskFlash 800ms ease-in-out 3; }
+@keyframes taskFlash { 50% { background-color: rgba(255,220,120,.75); color: #2b1d00; text-shadow: none; } }
+
+/* ---- System tray ---- */
+#nj-tray {
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 10px 0 12px; margin: 6px 0;
+  flex: 0 0 auto;
+  border-left: 1px solid rgba(0,0,0,.25);
+  box-shadow: inset 1px 0 0 rgba(255,255,255,.22);
+  background: linear-gradient(180deg, rgba(0,0,0,.10), rgba(255,255,255,.06));
+  border-radius: var(--r-md) 0 0 var(--r-md);
+}
+#nj-tray .tray-ico {
+  width: 18px; height: 18px; display: grid; place-items: center;
+  cursor: pointer; border-radius: var(--r-xs);
+  color: #fff; filter: drop-shadow(0 1px 1px rgba(0,0,0,.45));
+  transition: transform var(--t-fast);
+  position: relative;
+}
+#nj-tray .tray-ico:hover { transform: scale(1.18); }
+#nj-tray .tray-ico svg { width: 15px; height: 15px; }
+#nj-tray .tray-ico .dot {
+  position: absolute; top: -1px; right: -2px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--nj-cherry-2);
+  border: 1px solid #fff;
+  box-shadow: 0 0 6px rgba(230,50,80,.9);
+}
+#nj-clock {
+  color: #fff; text-align: center; cursor: pointer;
+  font-size: var(--fs-sm); line-height: 1.25;
+  text-shadow: 0 -1px 0 rgba(0,0,0,.45);
+  padding: 2px 4px; border-radius: var(--r-sm); min-width: 62px;
+}
+#nj-clock:hover { background: rgba(255,255,255,.18); }
+#nj-clock .time { font-weight: 700; font-size: var(--fs-md); }
+#nj-clock .date { opacity: .88; font-size: var(--fs-xs); }
+
+/* "Show desktop" sliver at the far right, like the real thing */
+#nj-showdesktop {
+  width: 8px; margin: 6px 0 6px 2px; border-radius: var(--r-xs); cursor: pointer;
+  background: linear-gradient(180deg, rgba(255,255,255,.30), rgba(255,255,255,.08));
+  border: 1px solid rgba(255,255,255,.3);
+  flex: 0 0 auto;
+}
+#nj-showdesktop:hover { background: rgba(255,255,255,.5); }
+
+/* ============ LAUNCHER (Start Menu) ============ */
+#nj-launcher {
+  position: absolute; left: 4px; bottom: calc(var(--taskbar-h) + 4px);
+  width: 452px; max-height: 550px;
+  z-index: 5500;
+  display: none; flex-direction: column;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.6);
+  outline: 1px solid rgba(11,42,70,.35); outline-offset: -2px;
+  box-shadow: var(--sh-5);
+  background: var(--nj-porcelain);
+}
+#nj-launcher.open { display: flex; animation: launchIn 200ms var(--ease-glass); }
+@keyframes launchIn { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+
+#nj-launcher .lhead {
+  display: flex; align-items: center; gap: 11px;
+  padding: 11px 14px;
+  color: #fff;
+  background-color: var(--chrome-2);
+  background-image: var(--gloss-top-soft), linear-gradient(180deg, var(--chrome-1), var(--chrome-2) 65%, var(--chrome-3));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 2px 6px rgba(0,0,0,.22);
+  text-shadow: 0 -1px 0 rgba(0,0,0,.4);
+  position: relative;
+}
+#nj-launcher .lhead .avatar {
+  width: 42px; height: 42px; flex: 0 0 42px;
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, #fff, #dce9f4);
+  border: 2px solid rgba(255,255,255,.85);
+  box-shadow: var(--sh-2);
+  display: grid; place-items: center; overflow: hidden;
+}
+#nj-launcher .lhead .avatar img { width: 88%; height: 88%; object-fit: contain; }
+#nj-launcher .lhead .who { flex: 1; min-width: 0; }
+#nj-launcher .lhead .who .n { font-size: var(--fs-lg); font-weight: 700; }
+#nj-launcher .lhead .who .s { font-size: var(--fs-sm); opacity: .85; }
+
+#nj-launcher .lsearch { padding: 9px 11px; background: linear-gradient(180deg,#fff,var(--nj-shell)); border-bottom: 1px solid var(--nj-silver); }
+#nj-launcher .lsearch input { width: 100%; }
+
+#nj-launcher .lbody { display: flex; flex: 1 1 auto; min-height: 0; }
+#nj-launcher .lmain {
+  flex: 1 1 auto; min-width: 0; overflow-y: auto; padding: 7px;
+  background: linear-gradient(180deg, #fff, var(--nj-porcelain));
+}
+#nj-launcher .lside {
+  flex: 0 0 152px; padding: 7px 6px;
+  background: linear-gradient(180deg, #e2edf7, #cfe0ef);
+  border-left: 1px solid var(--nj-silver);
+  box-shadow: inset 1px 0 0 #fff;
+  display: flex; flex-direction: column; gap: 1px;
+}
+.nj-lrow {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 9px; border-radius: var(--r-md);
+  cursor: default; font-size: var(--fs-md);
+}
+.nj-lrow:hover {
+  background-color: var(--chrome-2);
+  background-image: linear-gradient(180deg, var(--chrome-1), var(--chrome-2));
+  color: #fff; text-shadow: 0 -1px 0 rgba(0,0,0,.28);
+  box-shadow: var(--rim-light), var(--sh-1);
+}
+.nj-lrow .ic { width: 26px; height: 26px; flex: 0 0 26px; display: grid; place-items: center; }
+.nj-lrow .ic img, .nj-lrow .ic svg { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0,30,60,.28)); }
+.nj-lrow .tx { flex: 1; min-width: 0; }
+.nj-lrow .tx .n { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nj-lrow .tx .d { font-size: var(--fs-xs); opacity: .68; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nj-lrow:hover .tx .d { opacity: .9; }
+.nj-lrow.side { padding: 5px 8px; font-size: var(--fs-sm); }
+.nj-lrow.side .ic { width: 18px; height: 18px; flex: 0 0 18px; }
+#nj-launcher .lsec { padding: 8px 9px 3px; font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--nj-steel); }
+
+#nj-launcher .lfoot {
+  display: flex; align-items: center; gap: 8px; padding: 8px 11px;
+  background: linear-gradient(180deg, var(--nj-shell), #cfdeeb);
+  border-top: 1px solid #fff;
+}
+
+/* ============ NOTIFICATIONS ============ */
+#nj-notifications {
+  position: absolute; right: 10px; bottom: calc(var(--taskbar-h) + 10px);
+  z-index: 6000;
+  display: flex; flex-direction: column-reverse; gap: 9px;
+  max-height: 70vh; pointer-events: none;
+  width: 316px;
+}
+.nj-notif {
+  pointer-events: auto;
+  display: flex; gap: 11px; padding: 11px 12px;
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(232,242,250,.97));
+  border: 1px solid rgba(255,255,255,.9);
+  outline: 1px solid var(--nj-steel); outline-offset: -1px;
+  box-shadow: var(--sh-4);
+  backdrop-filter: blur(10px);
+  animation: notifIn 280ms var(--ease-pop);
+  cursor: default;
+  position: relative; overflow: hidden;
+}
+.nj-notif::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: linear-gradient(180deg, var(--chrome-1), var(--chrome-3));
+}
+.nj-notif.leaving { animation: notifOut 200ms var(--ease-glass) forwards; }
+@keyframes notifIn  { from { opacity:0; transform: translateX(120%) scale(.95);} to { opacity:1; transform:none; } }
+@keyframes notifOut { to { opacity:0; transform: translateX(120%) scale(.95); } }
+.nj-notif .nic { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; }
+.nj-notif .nic img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.nj-notif .nbody { flex: 1; min-width: 0; }
+.nj-notif .nbody .nt { font-weight: 700; font-size: var(--fs-md); margin-bottom: 2px; }
+.nj-notif .nbody .nm { font-size: var(--fs-sm); line-height: 1.45; color: var(--nj-ink-soft); word-wrap: break-word; }
+.nj-notif .nbody .nsrc { font-size: var(--fs-xs); color: var(--nj-steel); margin-top: 4px; }
+.nj-notif .nclose { position: absolute; top: 5px; right: 6px; width: 16px; height: 16px; border-radius: var(--r-xs); display: grid; place-items: center; cursor: pointer; opacity: .45; font-size: 13px; line-height: 1; }
+.nj-notif .nclose:hover { opacity: 1; background: rgba(0,0,0,.09); }
+
+/* ============ BOOT / POST ============ */
+#nj-boot {
+  position: fixed; inset: 0; z-index: 9800;
+  background: #000;
+  color: #cfe3f5;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 26px 30px;
+  overflow: hidden;
+  display: none;
+}
+#nj-boot.show { display: block; }
+#nj-boot .postline { white-space: pre-wrap; line-height: 1.55; }
+#nj-boot .dim { color: #5d7f9e; }
+#nj-boot .ok { color: #6fdc6f; }
+#nj-boot .warn { color: #ffc44d; }
+#nj-boot .err { color: #ff5f56; }
+#nj-boot .cursor { display: inline-block; width: 8px; height: 14px; background: #cfe3f5; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Splash — the logo screen */
+#nj-splash {
+  position: fixed; inset: 0; z-index: 9700;
+  display: none; flex-direction: column; align-items: center; justify-content: center; gap: 30px;
+  background:
+    radial-gradient(120% 90% at 50% 12%, #2a7fc4 0%, #0d4f8b 42%, #04203c 100%);
+  overflow: hidden;
+}
+#nj-splash.show { display: flex; }
+#nj-splash.fading { animation: splashOut 700ms var(--ease-glass) forwards; }
+@keyframes splashOut { to { opacity: 0; filter: blur(6px); } }
+#nj-splash .bubbles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#nj-splash .bub {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.85), rgba(255,255,255,.16) 42%, rgba(255,255,255,.03) 62%);
+  border: 1px solid rgba(255,255,255,.22);
+  animation: rise linear infinite;
+}
+@keyframes rise {
+  from { transform: translateY(110vh) scale(.7); opacity: 0; }
+  10%  { opacity: .85; }
+  90%  { opacity: .6; }
+  to   { transform: translateY(-20vh) scale(1.15); opacity: 0; }
+}
+#nj-splash .logo { position: relative; z-index: 2; text-align: center; animation: logoIn 900ms var(--ease-glass); }
+@keyframes logoIn { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: none; } }
+#nj-splash .wordmark {
+  font-family: var(--font-display);
+  font-size: 62px; font-weight: 700; font-style: italic; letter-spacing: -.02em;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(255,255,255,.5), 0 5px 22px rgba(0,40,90,.85), 0 0 60px rgba(130,205,255,.55);
+  line-height: 1;
+}
+#nj-splash .wordmark em { font-style: italic; color: #ffd54d; text-shadow: 0 2px 0 rgba(255,255,255,.35), 0 4px 20px rgba(180,120,0,.7); }
+#nj-splash .tagline { margin-top: 10px; color: #b8dcf7; font-size: var(--fs-lg); letter-spacing: .18em; text-transform: uppercase; }
+#nj-splash .oem { position: absolute; bottom: 26px; width: 100%; text-align: center; color: rgba(190,220,245,.65); font-size: var(--fs-sm); z-index: 2; }
+#nj-splash .loadwrap { width: 260px; z-index: 2; }
+#nj-splash .loadwrap .nj-progress { height: 13px; }
+#nj-splash .loadmsg { margin-top: 9px; text-align: center; color: #a9cfec; font-size: var(--fs-sm); height: 15px; }
+
+/* ============ LOGIN ============ */
+#nj-login {
+  position: fixed; inset: 0; z-index: 9600;
+  display: none; flex-direction: column;
+  background:
+    radial-gradient(130% 100% at 50% 0%, #79c3ef 0%, #2f8ccb 40%, #0d4f8b 78%, #062a4c 100%);
+}
+#nj-login.show { display: flex; }
+#nj-login.fading { animation: splashOut 520ms var(--ease-glass) forwards; }
+#nj-login .lbar {
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.9), transparent);
+  box-shadow: 0 0 14px rgba(255,255,255,.7);
+}
+#nj-login .lmid { flex: 1; display: flex; align-items: center; }
+#nj-login .lleft {
+  flex: 1; padding: 0 44px; text-align: right;
+  border-right: 2px solid rgba(255,255,255,.35);
+  box-shadow: 4px 0 24px rgba(0,30,60,.35);
+}
+#nj-login .lleft .wordmark { font-family: var(--font-display); font-size: 46px; font-weight: 700; font-style: italic; color: #fff; text-shadow: 0 3px 16px rgba(0,40,80,.7); }
+#nj-login .lleft .wordmark em { color: #ffd54d; }
+#nj-login .lleft .hint { margin-top: 12px; color: #d6ecfb; font-size: var(--fs-lg); line-height: 1.6; }
+#nj-login .lright { flex: 1; padding: 0 44px; display: flex; flex-direction: column; gap: 12px; max-height: 78vh; overflow-y: auto; }
+.nj-user {
+  display: flex; align-items: center; gap: 15px;
+  padding: 9px 15px 9px 9px; border-radius: var(--r-lg);
+  cursor: pointer; color: #fff;
+  transition: background var(--t-fast), transform var(--t-fast);
+  max-width: 380px;
+}
+.nj-user:hover { background: rgba(255,255,255,.17); transform: translateX(4px); }
+.nj-user .pic {
+  width: 62px; height: 62px; flex: 0 0 62px;
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, #fff, #cfe3f4);
+  border: 3px solid rgba(255,255,255,.9);
+  box-shadow: var(--sh-3), 0 0 18px rgba(120,200,255,.4);
+  display: grid; place-items: center; overflow: hidden;
+}
+.nj-user .pic img { width: 86%; height: 86%; object-fit: contain; }
+.nj-user .meta .n { font-size: var(--fs-xl); font-weight: 700; text-shadow: 0 2px 6px rgba(0,30,60,.6); }
+.nj-user .meta .r { font-size: var(--fs-sm); color: #c5e2f7; }
+.nj-user .meta .locked { font-size: var(--fs-xs); color: #ffd06b; margin-top: 2px; }
+#nj-login .lfoot { padding: 16px 30px; display: flex; justify-content: space-between; align-items: center; color: #cbe6f9; font-size: var(--fs-sm); border-top: 2px solid rgba(255,255,255,.3); box-shadow: 0 -4px 20px rgba(0,30,60,.3); }
+
+/* ============ SHUTDOWN ============ */
+#nj-shutdown {
+  position: fixed; inset: 0; z-index: 9900;
+  display: none; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  background: radial-gradient(120% 100% at 50% 40%, #17537f, #03182e 75%);
+  color: #cfe6f8;
+}
+#nj-shutdown.show { display: flex; animation: menuIn 400ms ease; }
+#nj-shutdown .msg { font-family: var(--font-display); font-size: var(--fs-2xl); font-style: italic; text-shadow: 0 3px 14px rgba(0,0,0,.6); }
+#nj-shutdown .sub { font-size: var(--fs-md); color: #8fb8d4; }
+#nj-shutdown.off { background: #000; }
+#nj-shutdown.off > * { display: none; }
+#nj-shutdown .safe {
+  display: none; font-family: var(--font-mono); color: #ffb03a;
+  font-size: 15px; letter-spacing: .1em; text-align: center; line-height: 2;
+}
+#nj-shutdown.off .safe { display: block; }
+
+/* ============ SCREENSAVER ============ */
+#nj-screensaver {
+  position: fixed; inset: 0; z-index: 9400; display: none;
+  background: #02101f; overflow: hidden; cursor: none;
+}
+#nj-screensaver.show { display: block; }
+#nj-screensaver canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ============ LOCK ============ */
+#nj-lock {
+  position: fixed; inset: 0; z-index: 9500; display: none;
+  flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+  background: radial-gradient(120% 100% at 50% 20%, rgba(60,140,205,.96), rgba(6,32,58,.98));
+  backdrop-filter: blur(14px);
+  color: #fff;
+}
+#nj-lock.show { display: flex; animation: menuIn 260ms ease; }
+#nj-lock .pic { width: 96px; height: 96px; border-radius: var(--r-lg); background: linear-gradient(180deg,#fff,#cfe3f4); border: 3px solid rgba(255,255,255,.9); box-shadow: var(--sh-4); display: grid; place-items: center; overflow: hidden; }
+#nj-lock .pic img { width: 86%; height: 86%; object-fit: contain; }
+#nj-lock .lname { font-size: var(--fs-2xl); font-weight: 700; text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+#nj-lock .lclock { font-family: var(--font-display); font-size: 56px; font-weight: 300; letter-spacing: -.01em; text-shadow: 0 4px 20px rgba(0,0,0,.5); }
+
+/* ============ BLUE SCREEN (Nenjac Blue Screen of Regret) ============ */
+#nj-bsod {
+  position: fixed; inset: 0; z-index: 9950; display: none;
+  background: #0a4d9e; color: #fff;
+  font-family: var(--font-mono); font-size: 14px; line-height: 1.7;
+  padding: 8vh 12vw;
+}
+#nj-bsod.show { display: block; }
+#nj-bsod h1 { background: #fff; color: #0a4d9e; display: inline-block; padding: 2px 12px; font-size: 15px; margin: 0 0 26px; font-family: var(--font-mono); }
+
+/* ============ GLOBAL DRAG / MISC ============ */
+.nj-dragging-global, .nj-dragging-global * { cursor: inherit !important; user-select: none !important; }
+.nj-noselect { user-select: none !important; }
+#nj-clipboard-sink { position: fixed; left: -9999px; top: -9999px; opacity: 0; }

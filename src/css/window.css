@@ -1,0 +1,191 @@
+/* ============================================================
+   NenjacOS — Window Manager chrome
+   ============================================================ */
+
+#nj-windows {
+  position: absolute; inset: 0 0 var(--taskbar-h) 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.nj-window {
+  position: absolute;
+  display: flex; flex-direction: column;
+  min-width: 240px; min-height: 130px;
+  pointer-events: auto;
+  border-radius: var(--r-xl) var(--r-xl) var(--r-md) var(--r-md);
+  background: var(--nj-porcelain);
+  box-shadow: var(--sh-4);
+  /* the outer glass bevel */
+  border: 1px solid rgba(255,255,255,.55);
+  outline: 1px solid rgba(11,42,70,.30);
+  outline-offset: -2px;
+  overflow: hidden;
+  will-change: transform;
+}
+.nj-window.focused { box-shadow: var(--sh-5), var(--glow-focus); z-index: 100; }
+.nj-window.opening { animation: winOpen 190ms var(--ease-glass); }
+@keyframes winOpen {
+  from { opacity: 0; transform: scale(.90) translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+.nj-window.closing { animation: winClose 140ms var(--ease-glass) forwards; pointer-events: none; }
+@keyframes winClose {
+  to { opacity: 0; transform: scale(.93) translateY(8px); }
+}
+.nj-window.minimizing { animation: winMin 180ms var(--ease-glass) forwards; pointer-events: none; }
+@keyframes winMin {
+  to { opacity: 0; transform: scale(.30) translateY(60vh); }
+}
+.nj-window.maximized {
+  border-radius: 0; border: 0; outline: 0;
+  box-shadow: none;
+}
+.nj-window.dragging, .nj-window.resizing { transition: none !important; }
+.nj-window.snapping { transition: left var(--t-med) var(--ease-glass), top var(--t-med) var(--ease-glass),
+                                  width var(--t-med) var(--ease-glass), height var(--t-med) var(--ease-glass); }
+
+/* ---------- TITLEBAR ---------- */
+.nj-titlebar {
+  position: relative;
+  flex: 0 0 var(--titlebar-h);
+  display: flex; align-items: center; gap: 7px;
+  padding: 0 5px 0 8px;
+  cursor: default;
+  color: #fff;
+  text-shadow: 0 -1px 0 rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.25);
+  background-color: var(--chrome-2);
+  background-image:
+    linear-gradient(180deg,
+      rgba(255,255,255,.55) 0%,
+      rgba(255,255,255,.16) 46%,
+      rgba(0,0,0,.06) 52%,
+      rgba(0,0,0,.16) 100%),
+    linear-gradient(180deg, var(--chrome-1), var(--chrome-2) 70%, var(--chrome-3));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -1px 0 rgba(0,0,0,.28);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+/* the swoosh of light across the titlebar — signature NenjacOS detail */
+.nj-titlebar::after {
+  content: ""; position: absolute; left: -10%; right: -10%; top: -140%;
+  height: 200%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,255,255,.42), rgba(255,255,255,0) 75%);
+  pointer-events: none;
+}
+.nj-window:not(.focused) .nj-titlebar {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,.10) 50%, rgba(0,0,0,.08));
+  background-color: var(--chrome-inactive-2);
+  color: #f2f7fb;
+  text-shadow: 0 -1px 0 rgba(0,0,0,.28);
+}
+.nj-window:not(.focused) .nj-titlebar::after { opacity: .4; }
+
+.nj-titlebar .ticon { width: 17px; height: 17px; flex: 0 0 17px; object-fit: contain; filter: drop-shadow(0 1px 1px rgba(0,0,0,.35)); z-index: 1; }
+.nj-titlebar .ttitle {
+  flex: 1 1 auto; min-width: 0;
+  font-size: var(--fs-md); font-weight: 700; letter-spacing: .01em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  z-index: 1;
+}
+.nj-titlebar .tbuttons { display: flex; gap: 3px; z-index: 1; flex: 0 0 auto; }
+
+/* Window buttons — glass lozenges */
+.nj-wbtn {
+  width: 23px; height: 20px;
+  display: grid; place-items: center;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(255,255,255,.45);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,.06));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6);
+  cursor: pointer;
+  transition: background-color var(--t-fast), filter var(--t-fast);
+}
+.nj-wbtn:hover { background-color: rgba(255,255,255,.35); }
+.nj-wbtn:active { background-color: rgba(0,0,0,.18); box-shadow: inset 0 2px 4px rgba(0,0,0,.3); }
+.nj-wbtn.close { background-color: rgba(215,60,45,.85); border-color: rgba(255,180,170,.6); }
+.nj-wbtn.close:hover { background-color: #f0574a; filter: brightness(1.15); }
+.nj-wbtn svg { width: 9px; height: 9px; fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; filter: drop-shadow(0 1px 0 rgba(0,0,0,.4)); }
+
+/* ---------- BODY ---------- */
+.nj-winbody {
+  flex: 1 1 auto; min-height: 0;
+  display: flex; flex-direction: column;
+  background: var(--nj-porcelain);
+  position: relative;
+  overflow: hidden;
+}
+/* app content region */
+.nj-content { flex: 1 1 auto; min-height: 0; overflow: auto; position: relative; }
+.nj-content.pad { padding: 14px; }
+
+/* modal veil for dialogs owned by a window */
+.nj-window .veil {
+  position: absolute; inset: 0; z-index: 50;
+  background: rgba(20,45,70,.28);
+  backdrop-filter: blur(1.5px);
+}
+
+/* ---------- RESIZE HANDLES ---------- */
+.nj-resize { position: absolute; z-index: 20; }
+.nj-resize.n  { top: -3px; left: 10px; right: 10px; height: 7px; cursor: ns-resize; }
+.nj-resize.s  { bottom: -3px; left: 10px; right: 10px; height: 7px; cursor: ns-resize; }
+.nj-resize.w  { left: -3px; top: 10px; bottom: 10px; width: 7px; cursor: ew-resize; }
+.nj-resize.e  { right: -3px; top: 10px; bottom: 10px; width: 7px; cursor: ew-resize; }
+.nj-resize.nw { top: -3px; left: -3px; width: 14px; height: 14px; cursor: nwse-resize; }
+.nj-resize.ne { top: -3px; right: -3px; width: 14px; height: 14px; cursor: nesw-resize; }
+.nj-resize.sw { bottom: -3px; left: -3px; width: 14px; height: 14px; cursor: nesw-resize; }
+.nj-resize.se { bottom: -3px; right: -3px; width: 16px; height: 16px; cursor: nwse-resize; }
+.nj-window.maximized .nj-resize { display: none; }
+
+/* the little grip texture in the bottom-right */
+.nj-window:not(.maximized) .nj-resize.se::after {
+  content: ""; position: absolute; right: 2px; bottom: 2px;
+  width: 11px; height: 11px;
+  background-image:
+    linear-gradient(135deg, transparent 46%, rgba(255,255,255,.9) 46% 54%, transparent 54%),
+    linear-gradient(135deg, transparent 46%, var(--nj-steel) 46% 54%, transparent 54%);
+  background-position: 1px 1px, 0 0;
+  opacity: .8;
+}
+
+/* ---------- SNAP PREVIEW ---------- */
+#nj-snap-preview {
+  position: fixed; z-index: 8000; pointer-events: none;
+  border-radius: var(--r-lg);
+  border: 2px solid rgba(255,255,255,.85);
+  background: linear-gradient(160deg, rgba(120,195,245,.34), rgba(60,140,215,.24));
+  box-shadow: 0 0 30px rgba(70,150,220,.5), inset 0 0 40px rgba(255,255,255,.25);
+  backdrop-filter: blur(3px);
+  transition: all 130ms var(--ease-glass);
+  display: none;
+}
+
+/* ---------- DIALOG WINDOWS ---------- */
+.nj-window.dialog { border-radius: var(--r-lg); }
+.nj-window.dialog .nj-winbody { background: linear-gradient(180deg, #fff, var(--nj-porcelain)); }
+.nj-dialog-body { display: flex; gap: 14px; padding: 18px 18px 12px; align-items: flex-start; }
+.nj-dialog-body .dico { width: 46px; height: 46px; flex: 0 0 46px; object-fit: contain; }
+.nj-dialog-body .dtext { flex: 1; font-size: var(--fs-md); line-height: 1.55; padding-top: 2px; }
+.nj-dialog-body .dtext h3 { margin: 0 0 6px; font-size: var(--fs-lg); font-weight: 700; color: var(--nj-deep); }
+.nj-dialog-foot {
+  display: flex; justify-content: flex-end; gap: 8px;
+  padding: 11px 16px;
+  background: linear-gradient(180deg, var(--nj-shell), #d9e6f1);
+  border-top: 1px solid #fff;
+}
+
+/* ---------- APP LOADING SHIM ---------- */
+.nj-apploading {
+  position: absolute; inset: 0; z-index: 40;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: linear-gradient(180deg, #fff, var(--nj-shell));
+}
+.nj-spinner {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 3px solid rgba(120,160,200,.25);
+  border-top-color: var(--nj-accent);
+  animation: spin 720ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

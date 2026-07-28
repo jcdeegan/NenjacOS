@@ -1,0 +1,216 @@
+/* ============================================================
+   NenjacOS 7 "Bluefield"  —  AQUAGLOSS DESIGN SYSTEM
+   Molougney Microsystems, Nenjac City. "One Step Ahead."
+   ------------------------------------------------------------
+   Design thesis: the year is whatever year it is in Nenjac City,
+   and flat design never happened. Software kept getting glossier,
+   wetter, and more optimistic until it arrived here.
+
+   Everything dimensional. Nothing muddy. Light comes from above.
+   ============================================================ */
+
+:root {
+  /* ---- CORE PALETTE : "Bluefield" ---- */
+  --nj-sky-1:        #b8e4ff;
+  --nj-sky-2:        #6fbdf0;
+  --nj-sky-3:        #2c86cc;
+  --nj-deep:         #0d4f8b;
+  --nj-abyss:        #06294a;
+
+  --nj-grass-1:      #b6e86a;
+  --nj-grass-2:      #6fbf2e;
+  --nj-grass-3:      #3c8a15;
+
+  --nj-amber-1:      #ffd76a;
+  --nj-amber-2:      #f5a623;
+  --nj-amber-3:      #c56f06;
+
+  --nj-cherry-1:     #ff8fa0;
+  --nj-cherry-2:     #e83f5b;
+  --nj-cherry-3:     #a4132b;
+
+  --nj-violet-1:     #cbb4ff;
+  --nj-violet-2:     #8b63e8;
+  --nj-violet-3:     #593aa8;
+
+  /* ---- NEUTRALS : cool, plastic, never pure grey ---- */
+  --nj-white:        #ffffff;
+  --nj-porcelain:    #f4f9fd;
+  --nj-shell:        #e4eef7;
+  --nj-silver:       #cbdae8;
+  --nj-steel:        #9db0c4;
+  --nj-slate:        #5c7085;
+  --nj-ink:          #1b2c3d;
+  --nj-ink-soft:     #40566b;
+
+  /* ---- SEMANTIC ---- */
+  --nj-accent:       var(--nj-sky-3);
+  --nj-accent-lite:  var(--nj-sky-2);
+  --nj-danger:       #e0392f;
+  --nj-warn:         var(--nj-amber-2);
+  --nj-ok:           var(--nj-grass-2);
+
+  --nj-text:         var(--nj-ink);
+  --nj-text-dim:     var(--nj-slate);
+  --nj-text-invert:  #ffffff;
+
+  /* ---- GLOSS RECIPES ----
+     The single most important thing in this design language.
+     A NenjacOS surface is: base gradient + top highlight +
+     bottom bounce-light + 1px inner white rim + outer shadow. */
+
+  --gloss-top:      linear-gradient(180deg,
+                      rgba(255,255,255,.92) 0%,
+                      rgba(255,255,255,.55) 45%,
+                      rgba(255,255,255,.06) 51%,
+                      rgba(255,255,255,.20) 100%);
+  --gloss-top-soft: linear-gradient(180deg,
+                      rgba(255,255,255,.72) 0%,
+                      rgba(255,255,255,.28) 48%,
+                      rgba(255,255,255,.02) 52%,
+                      rgba(255,255,255,.14) 100%);
+  --gloss-arc:      radial-gradient(120% 80% at 50% -25%,
+                      rgba(255,255,255,.95) 0%,
+                      rgba(255,255,255,.35) 40%,
+                      rgba(255,255,255,0) 70%);
+
+  --rim-light:      inset 0 1px 0 rgba(255,255,255,.95);
+  --rim-dark:       inset 0 -1px 0 rgba(0,0,0,.14);
+  --rim-full:       inset 0 1px 0 rgba(255,255,255,.9),
+                    inset 0 0 0 1px rgba(255,255,255,.35),
+                    inset 0 -1px 0 rgba(0,0,0,.12);
+
+  /* ---- ELEVATION ---- */
+  --sh-1:  0 1px 2px rgba(11,42,70,.14);
+  --sh-2:  0 2px 6px rgba(11,42,70,.18), 0 1px 2px rgba(11,42,70,.12);
+  --sh-3:  0 6px 18px rgba(11,42,70,.22), 0 2px 6px rgba(11,42,70,.14);
+  --sh-4:  0 14px 42px rgba(6,32,58,.34), 0 4px 12px rgba(6,32,58,.20);
+  --sh-5:  0 28px 80px rgba(6,32,58,.44), 0 8px 22px rgba(6,32,58,.26);
+  --sh-inset: inset 0 2px 5px rgba(11,42,70,.20);
+
+  /* window glow when focused — the "wet" look */
+  --glow-focus: 0 0 0 1px rgba(255,255,255,.55),
+                0 0 22px rgba(60,150,220,.45);
+
+  /* ---- GEOMETRY ---- */
+  --r-xs: 3px;
+  --r-sm: 5px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-pill: 999px;
+
+  /* ---- TYPE ----
+     Frutiger is the spiritual ancestor. We approximate with the
+     humanist end of the system stack. Tahoma stands in for the
+     chunky 2002 UI voice. */
+  --font-ui: "Segoe UI", Frutiger, "Frutiger Linotype", Tahoma, Verdana,
+             -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-display: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+  --font-mono: "Lucida Console", "DejaVu Sans Mono", Consolas, Monaco, monospace;
+
+  --fs-xs:  10px;
+  --fs-sm:  11px;
+  --fs-md:  12px;
+  --fs-lg:  14px;
+  --fs-xl:  17px;
+  --fs-2xl: 22px;
+  --fs-3xl: 30px;
+
+  /* ---- MOTION ----
+     2000s software eased. It did not snap. */
+  --ease-glass: cubic-bezier(.22,.61,.36,1);
+  --ease-pop:   cubic-bezier(.34,1.56,.64,1);
+  --t-fast: 110ms;
+  --t-med:  200ms;
+  --t-slow: 380ms;
+
+  /* ---- CHROME (titlebars / taskbar) ---- */
+  --chrome-1: #4aa3e8;
+  --chrome-2: #1f6fbe;
+  --chrome-3: #0f4e91;
+  --chrome-inactive-1: #b9cede;
+  --chrome-inactive-2: #93aec6;
+
+  --taskbar-h: 46px;
+  --titlebar-h: 30px;
+}
+
+/* ============================================================
+   THEMES — swapped by Bezel (Control Panel).
+   Each theme repaints chrome + desktop tint, never the geometry.
+   ============================================================ */
+
+/* Default: Bluefield (blue sky over Nenjac City) */
+[data-theme="bluefield"] { }
+
+/* Meadowlark — the green one. Grass, summer, optimism. */
+[data-theme="meadowlark"] {
+  --nj-accent: var(--nj-grass-3);
+  --nj-accent-lite: var(--nj-grass-2);
+  --chrome-1: #8fd44e;
+  --chrome-2: #4f9c1c;
+  --chrome-3: #35700e;
+  --glow-focus: 0 0 0 1px rgba(255,255,255,.55), 0 0 22px rgba(110,190,60,.5);
+}
+
+/* Sundowner — dusk over downtown. Amber and warm. */
+[data-theme="sundowner"] {
+  --nj-accent: var(--nj-amber-3);
+  --nj-accent-lite: var(--nj-amber-2);
+  --chrome-1: #ffc043;
+  --chrome-2: #e08607;
+  --chrome-3: #a85c02;
+  --nj-shell: #f6eddd;
+  --nj-porcelain: #fdf8f0;
+  --nj-silver: #e2cfb2;
+  --glow-focus: 0 0 0 1px rgba(255,255,255,.55), 0 0 22px rgba(230,150,30,.5);
+}
+
+/* Graphite — "Professional". Molougney's attempt at looking serious.
+   Nobody uses it. It is in every screenshot on the corporate website. */
+[data-theme="graphite"] {
+  --nj-accent: #59708a;
+  --nj-accent-lite: #7d94ad;
+  --chrome-1: #93a7bb;
+  --chrome-2: #5f748c;
+  --chrome-3: #41525f;
+  --glow-focus: 0 0 0 1px rgba(255,255,255,.5), 0 0 18px rgba(90,115,140,.45);
+}
+
+/* Red Room — hidden theme. Unlocked via easter egg.
+   The Chief's personal configuration. */
+[data-theme="redroom"] {
+  --nj-accent: #b3141c;
+  --nj-accent-lite: #e0392f;
+  --chrome-1: #d4353a;
+  --chrome-2: #8f0d14;
+  --chrome-3: #5a060b;
+  --nj-shell: #efdcdc;
+  --nj-porcelain: #fbf2f2;
+  --nj-silver: #d9b6b6;
+  --nj-text: #2a0b0b;
+  --glow-focus: 0 0 0 1px rgba(255,220,220,.5), 0 0 26px rgba(190,20,25,.6);
+}
+
+/* Classic Nenjac — the NenjacOS 95 "Sandbar" look.
+   Square corners, beige, no gloss. For the nostalgic and the unwell. */
+[data-theme="sandbar"] {
+  --nj-shell: #d6d2c4;
+  --nj-porcelain: #e8e5da;
+  --nj-silver: #b8b3a2;
+  --nj-white: #f0eee6;
+  --chrome-1: #2a5b9c;
+  --chrome-2: #1c3f74;
+  --chrome-3: #12294d;
+  --r-xs: 0px; --r-sm: 0px; --r-md: 0px;
+  --r-lg: 0px; --r-xl: 0px; --r-pill: 0px;
+  --gloss-top: none;
+  --gloss-top-soft: none;
+  --gloss-arc: none;
+  --sh-3: 0 0 0 1px #000;
+  --sh-4: 2px 2px 0 rgba(0,0,0,.4);
+  --sh-5: 3px 3px 0 rgba(0,0,0,.45);
+  --glow-focus: none;
+  --font-ui: Tahoma, "MS Sans Serif", Verdana, sans-serif;
+}

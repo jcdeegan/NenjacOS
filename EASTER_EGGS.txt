@@ -1,0 +1,485 @@
+================================================================================
+  NENJACOS — EASTER EGG REGISTRY
+  DEVELOPER DOCUMENTATION — NOT ACCESSIBLE FROM INSIDE NENJACOS
+================================================================================
+
+  This file is for the creator. It is deliberately not reachable from inside
+  the operating system: it is not in the virtual filesystem, not served by
+  Skylark, and not referenced by any application.
+
+  EVERY easter egg must be recorded here with all six fields.
+  When you add an egg, add its entry. No exceptions.
+
+  Format:
+    NAME
+    LOCATION      where in the OS it lives
+    TRIGGER       the exact input required
+    RESULT        what happens
+    REFERENCE     the lore/canon it draws on
+    ADDED         version + date
+
+  Current build: NenjacOS 7 "Bluefield" — 7.0.2412.19
+  Total documented eggs: 30
+
+================================================================================
+  A. GLOBAL KEY SEQUENCES          (src/core/eggs.js)
+================================================================================
+
+--------------------------------------------------------------------------------
+[01] THE NENJAC CODE
+LOCATION   Anywhere in NenjacOS, as long as focus is not inside a text field.
+TRIGGER    Up, Up, Down, Down, Left, Right, Left, Right, B, A
+RESULT     Every one of the 52 characters in the registry rains down the screen
+           for ~6 seconds, tumbling and rotating. A notification arrives from
+           Spencer reading simply "real". Unlocks `nenjac_code`.
+           Re-entering it replays the effect but notes it was already found.
+REFERENCE  The Konami code, plus Spencer's canonical one-word approval ("Real.").
+           Uses the full cast so minor characters get a moment.
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[02] STARR'S PASSWORD
+LOCATION   Anywhere outside a text field. Effect visible on the login screen.
+TRIGGER    Type: deanmcqueen
+RESULT     Unlocks Starr's locked user account. A success dialog explains the
+           password was "deanmcqueen", and adds that Starr has asked for this
+           not to be brought up — and also to be brought up specifically to
+           Dean, casually, at some point. Log out to use the account.
+REFERENCE  S1E1: Starr insists he is not gay while calling Dean McQueen "super
+           fucking hot" in the same conversation. The login screen already
+           hints at it — Starr's locked-account message says "password is not
+           deanmcqueen. it is definitely not that. do not try that".
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[03] SAYING THE QUIET PART
+LOCATION   Anywhere outside a text field.
+TRIGGER    Type: truncheon
+RESULT     The entire screen hue-shifts red for 1.4 seconds. A notification
+           from the Chief reads "I heard that."
+REFERENCE  The Chief is canonically a truncheon, and truncheon.sys is the
+           system watchdog that "started before POST" and "is aware that you
+           are reading it".
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[04] SHUT THE FUCK UP, NERD
+LOCATION   Anywhere outside a text field.
+TRIGGER    Type: nerd
+RESULT     Error sound; notification from Spencer reading "SHUT THE FUCK UP,
+           NERD".
+REFERENCE  The show's single most repeated running gag. Nerd is a calculator
+           who is correct roughly 90% of the time and is told to shut up 100%
+           of the time.
+ADDED      7.0 — 2026-07-28
+
+================================================================================
+  B. CLICK COUNTERS                (src/core/eggs.js)
+================================================================================
+
+--------------------------------------------------------------------------------
+[05] THE SUN
+LOCATION   Taskbar — the glowing orb inside the green Start button.
+TRIGGER    Click the ORB specifically (not the button) 10 times within 2.6s
+           of each other.
+RESULT     The orb spins and scales up 9x, then settles. Notification explains
+           that Molougney has never documented why the launcher button is a
+           sun; internal papers call it only "the sun"; the designer left in
+           2009.
+REFERENCE  Original NenjacOS lore. Establishes Molougney's institutional
+           amnesia, which also covers NenjacOS ME and Unknown Device.
+ADDED      7.0 — 2026-07-28
+
+================================================================================
+  C. CLOCK TRIGGERS                (src/core/eggs.js)
+================================================================================
+
+--------------------------------------------------------------------------------
+[06] THE 3:14 TOWN MEETING
+LOCATION   System-wide. Fires from the taskbar clock tick.
+TRIGGER    Have NenjacOS open when the local clock reads 03:14 (AM or PM).
+RESULT     Notification from the Chief: a mandatory town square meeting is
+           scheduled for right now, you are already late, and he has noted
+           that you are already late.
+REFERENCE  In the McCormack episode the Chief addresses the city "in the early
+           hours of the morning" and attendance at his gatherings is always
+           mandatory. Monoleg is assaulted at these.
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[07] DINNER IS AT SEVEN
+LOCATION   System-wide.
+TRIGGER    Have NenjacOS open at exactly 19:00.
+RESULT     Notification from the Chief: "Dinner is at seven. I have made wings.
+           Do not be late, and do not ask who else is coming."
+REFERENCE  The dinner scene — the Chief invites McCormack to dinner at
+           McCormack's own house at 7:00 and serves chicken wings. This is the
+           darkest egg in the OS and is intentionally delivered flat.
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[08] 4:12 AM
+LOCATION   System-wide.
+TRIGGER    Have NenjacOS open at exactly 04:12.
+RESULT     Notification from Deegs: "hey are you up? weird question. do you
+           know where i am. also weird question. anyway goodnight"
+REFERENCE  Deegs sleepwalks, and other aspects of his daily life have made
+           their way into his sleep. He woke up in a random house once.
+ADDED      7.0 — 2026-07-28
+
+================================================================================
+  D. BACKTALK COMMANDS             (src/apps/backtalk.js)
+================================================================================
+  None of these appear in `help`. The help text ends with the line:
+  "There are more commands than this list. There always are."
+
+--------------------------------------------------------------------------------
+[09] chief
+LOCATION   Backtalk terminal.
+TRIGGER    Type: chief
+RESULT     Simulates dialling the NCPD. After a pause: "Who is this." / "How
+           did you get this line." / "I am tracing it. I want you to know that
+           I am tracing it." / "I am not going to find you. I am tracing it
+           anyway." Connection closes. Follow-up notification: "I know what
+           you did in the terminal."
+REFERENCE  The Chief's investigative technique is entirely performative.
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[10] starr
+LOCATION   Backtalk terminal.
+TRIGGER    Type: starr
+RESULT     Starr appears in the terminal, tells you he once got "command not
+           found" 40 times, and directs you to open the file "DO NOT OPEN.txt"
+           — insisting it is fine, he checked, it's a grocery list. "…mostly".
+REFERENCE  Starr's relentless positivity and his complete inability to notice
+           what Deegs is. Doubles as a signpost to egg [15].
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[11] deegs
+LOCATION   Backtalk terminal.
+TRIGGER    Type: deegs
+RESULT     Deegs, nervous: "hey. hey. what are you doing in here." / "nothing.
+           it's fine. i'm not — it's fine." / "did you find anything? you
+           didn't find anything, right?" / "cool. cool cool cool. anyway."
+REFERENCE  Deegs is a psychopath operating under the ruse of a normal
+           personality, and the ruse is thin whenever he is startled.
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[12] nerd
+LOCATION   Backtalk terminal.
+TRIGGER    Type: nerd
+RESULT     "Actually, the correct invocation would be —" is cut off by
+           SHUT THE FUCK UP, NERD in red, with an error sound.
+REFERENCE  Same gag as [04], staged as an interruption because Nerd's defining
+           trait is interjecting at the wrong moment.
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[13] redroom          *** HIDDEN THEME UNLOCK ***
+LOCATION   Backtalk terminal.
+TRIGGER    Type: redroom
+RESULT     Prints "..." and "you should not have found that", then unlocks the
+           hidden "Red Room" theme AND the hidden "Red Room" wallpaper, and
+           applies both. Both then appear permanently in Bezel > Appearance.
+           This is the only way to obtain them.
+REFERENCE  Running gag: the Chief watches red rooms. Listed in the master doc
+           under running gags, and referenced in the photoshops folder
+           ("chief loves red rooms.png").
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[14] truncheon (command)
+LOCATION   Backtalk terminal.
+TRIGGER    Type: truncheon
+RESULT     Prints the watchdog's status block: RUNNING / started before POST /
+           can disable: no / can remove: no / is watching: yes, then the line
+           "Stop asking."
+REFERENCE  C:/System/truncheon.sys and C:/System/boot.log both state the
+           watchdog started before POST and that this "is normal" and to
+           "stop asking". Three sources in the OS agree; none explain.
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[15] please <command>
+LOCATION   Backtalk terminal.
+TRIGGER    Type: please <any command>       (also: sudo <command> points here)
+RESULT     Replies "Since you asked." and runs the command. Typing `sudo`
+           anything explains that Backtalk does not implement sudo — it
+           implements asking nicely.
+REFERENCE  Backtalk's entire personality; named by an engineer who has since
+           left the company and asked not to be contacted.
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[16] matrix
+LOCATION   Backtalk terminal.
+TRIGGER    Type: matrix
+RESULT     "Wrong universe. This one is worse."
+REFERENCE  Deflects the obvious terminal joke while making a claim about
+           Nenjac City that the rest of the OS supports.
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[17] coptag / crash / poke / unlocks
+LOCATION   Backtalk terminal.
+TRIGGER    Type: coptag | crash | poke | unlocks
+RESULT     coptag  — "You are not 'it'. Run." then launches the Cop Tag game
+                     (or notes it is available in The Depot).
+           crash   — triggers the Nenjac stop screen on request.
+           poke    — forces an immediate ambient Nenjac City event.
+           unlocks — lists every discovery made so far, with dates. This is
+                     the in-OS progress tracker for these eggs.
+REFERENCE  Cop Tag is the Chief's mandatory community outreach programme.
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[18] BACKTALK INSULTS
+LOCATION   Backtalk terminal.
+TRIGGER    Type any unrecognised command.
+RESULT     One of five randomised replies, e.g. "'foo' is not recognised as a
+           command. It is barely recognised as a word." / "'foo'? On this
+           machine? In this economy?" / "Command not found. That's on you,
+           honestly."
+REFERENCE  The app's name. Reviewed in The Depot by Starr (1 star, "it said
+           'command not found' 40 times and then insulted me") and Spencer
+           (5 stars, "it insulted me. W app.").
+ADDED      7.0 — 2026-07-28
+
+================================================================================
+  E. FILE-BASED EGGS               (src/core/eggs.js, src/core/vfs.js)
+================================================================================
+
+--------------------------------------------------------------------------------
+[19] DO NOT OPEN.txt
+LOCATION   C:/Users/You/Documents/Deegs/DO NOT OPEN.txt
+TRIGGER    Open the file (Portfolio, Jotter, or `type` in Backtalk).
+RESULT     The file reads: "you opened it / that's fine. that's totally fine. /
+           it's just a grocery list. see? / squid / bonobo / (crossed out) the
+           other thing". Two seconds later a notification from Deegs arrives:
+           "oh you found that. thats fine. thats totally fine. it's a grocery
+           list. you saw that it was a grocery list right"
+REFERENCE  Deegs's sleep-murder confession names a bonobo and a squid
+           specifically. There is a squid.png in the show's props folder.
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[20] THE 1996 SEASON
+LOCATION   D:/Old Drive Backup/schedule_1996.txt
+TRIGGER    Open the file.
+RESULT     A 1996 Nenjac Theater season card: three cancelled productions of
+           "A Night To Remember", one performed once, then closure for
+           repairs — signed "W.O.". Shortly after, a notification from Warren:
+           "That disk was in the basement for a reason. Put it back. Or do not.
+           I have stopped deciding things."
+REFERENCE  Original NenjacOS canon, consistent with Warren's exhaustion and
+           his refusal to explain anything ("I have decided not to say").
+           Cross-referenced by the Nenjac Wiki article on Nenjac Theater and
+           by thetruth.nj FACT 1. Three sources; no answer. Deliberate.
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[21] setup_totallyfine.exe
+LOCATION   C:/Users/You/Downloads/setup_totallyfine.exe
+TRIGGER    Open (double-click) the file, then choose Run in the security
+           warning.
+RESULT     Security dialog notes Truncheon Guard could not verify the
+           publisher and "would like you to run it anyway". On running:
+           notification from Oregano Networks — "Installation complete. Nothing
+           was installed. Thank you for your business."
+REFERENCE  Oregano Networks is the Morelli family's software arm ("legally
+           distinct... Legally"), headquartered in "a restaurant. Just a
+           restaurant. Nothing else."
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[22] boot.log
+LOCATION   C:/System/boot.log
+TRIGGER    Open the file (visible in Portfolio; system-flagged).
+RESULT     Reveals: truncheon.sys started before POST; "this is normal"; "stop
+           asking"; and Unknown Device on bus 0 slot 7 which is "not responding
+           to enumeration" and then "responded anyway".
+REFERENCE  The single load-bearing document for the Unknown Device thread that
+           runs through Vitals, Bezel > System, thetruth.nj and the Wiki.
+ADDED      7.0 — 2026-07-28
+
+================================================================================
+  F. IN-APPLICATION EGGS
+================================================================================
+
+--------------------------------------------------------------------------------
+[23] SANDBAR PAINT CANNOT SELECT GREEN
+LOCATION   Sandbar Paint 95 (install from The Depot > Legacy) — colour palette,
+           the bright green swatch at the far right.
+TRIGGER    Click the green swatch.
+RESULT     Error sound and a 1995-styled dialog: "Cannot select colour / The
+           selected colour is not available." Detail: the defect has been
+           present since 1995 and Molougney declines to fix it "on the grounds
+           that it is history now."
+REFERENCE  Documented in the app's own store description, in Monoleg's Depot
+           review ("We are aware you cannot select green. We are not fixing
+           it."), in Cas's review ("this is art") and in Nerd's ("This is a
+           defect. I will continue reporting it."). Four sources corroborate
+           the bug before you find it.
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[24] ABACUS DIVIDES BY ZERO
+LOCATION   Abacus calculator.
+TRIGGER    Divide any number by 0 and press =.
+RESULT     Display reads "Undefined". Notification from Quotient Labs: "Division
+           by zero is undefined. I know you knew that. I am contractually
+           obligated to tell you anyway."
+REFERENCE  Quotient Labs is Nerd's one-person company: correct, precise, and
+           unable to stop explaining things.
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[25] ABACUS AND THE NEGATIVE ROOT
+LOCATION   Abacus calculator.
+TRIGGER    Enter a negative number and press √.
+RESULT     Display reads "Not a number". Notification: "The square root of a
+           negative number is not real. This is not a bug. I want that on the
+           record."
+REFERENCE  As above. Abacus's release notes for 9.0.0 read, in full: "It was
+           already correct. I made it correct differently."
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[26] TRYING TO KILL THE WATCHDOG
+LOCATION   Redwing Vitals > Processes  (also Vitals > Startup, Bezel >
+           Security, The Depot, and Truncheon Guard itself)
+TRIGGER    Select truncheon.sys or watchdog.exe and choose End Task.
+           Variants: disable the watchdog in Vitals > Startup; untick any
+           Truncheon setting in Bezel > Security; press Uninstall in Truncheon
+           Guard; press Uninstall on Truncheon Guard in The Depot.
+RESULT     Every route is refused, each in a different voice:
+             Vitals    — "Access denied. Redwing has investigated this and
+                          would prefer not to discuss what it found."
+             Startup   — notification from the Chief reading only "No."
+             Bezel     — the checkbox snaps back on; the Chief says "No."
+             Guard     — a dialog whose heading is "No." and whose body is
+                          "That is the whole answer."
+             Depot     — "Truncheon Guard has declined the request. It has
+                          also logged it."
+REFERENCE  Five different subsystems, five different refusals, one answer.
+           Monoleg's Depot review: "This was not our choice. I want that on
+           the record. It is on the record now."
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[27] THE PROCESS THAT ISN'T THERE
+LOCATION   Redwing Vitals > Processes — the process named "unknown", 0% CPU,
+           0 MB memory, publisher "—".
+TRIGGER    Select it and choose End Task.
+RESULT     "There is no process to end. The process list shows it. The kernel
+           does not."
+REFERENCE  Unknown Device (bus 0, slot 7): present on every NenjacOS machine
+           ever shipped, no driver, no vendor ID, no function. Corroborated in
+           boot.log, Bezel > System's driver list, Vitals > Performance
+           (reports a temperature without a temperature sensor), the Wiki, and
+           thetruth.nj FACT 2. Never explained anywhere. Never will be.
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[28] CHROMA DELUXE'S LICENCE SERVER
+LOCATION   Chroma Deluxe (install from The Depot > Creative).
+TRIGGER    Launch the app.
+RESULT     Reports it cannot reach the Rainbarrel licence server — because
+           Rainbarrel has not operated one since 2019, "when the person who ran
+           it left to work at a theater". It offers to continue in reduced
+           mode. The next line reads: "Reduced mode is Smudge." Continuing
+           opens Smudge.
+REFERENCE  Quiet implication that a Rainbarrel engineer is now working at
+           Nenjac Theater. Never stated outright; the theater's staffing is
+           canonically informal.
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[29] SHOORT KNOWS HOW LONG YOU'VE BEEN THERE
+LOCATION   Shoort.
+TRIGGER    Scroll through 25, then 60, then 100 videos (count persists across
+           sessions).
+RESULT     25  — McQueen Media "has noticed and is delighted".
+           60  — "Nenjac City classifies this as a public health matter.
+                 McQueen Media classifies it as engagement. Keep going."
+           100 — a message from Elea: "hey. hey. its been like two hours. i can
+                 see you on the little green dot thing. go outside. i am saying
+                 this as someone on day 40 of an energy drink"
+REFERENCE  Elea is the group's only realist and is simultaneously the least
+           qualified person to give this advice. Her Depot review of Shoort is
+           1 star: "this app is doing something to us and nobody wants to talk
+           about it."
+ADDED      7.0 — 2026-07-28
+
+--------------------------------------------------------------------------------
+[30] THE VAULT WALLPAPER
+LOCATION   Bezel > Appearance > Desktop Background > "The Vault".
+TRIGGER    Set the wallpaper to The Vault.
+RESULT     After ~2 seconds, a message from Warren Outt: "Where did you get
+           that photograph. I am not angry. I would like to know where you got
+           that photograph."
+REFERENCE  vault.jpg is a background from the show. Warren is canonically never
+           angry — he has not been angry since 1996, the same year the theater
+           season collapsed. Links quietly to egg [20].
+ADDED      7.0 — 2026-07-28
+
+================================================================================
+  G. DISCOVERY MILESTONES          (src/core/eggs.js)
+================================================================================
+
+  Not eggs themselves — a meta-layer that fires on unlock counts.
+  Progress is visible in Bezel > Advanced ("Discoveries made") and via the
+  `unlocks` command in Backtalk.
+
+    5 discoveries  — "Curious." NenjacOS has noticed you poking at it.
+   12 discoveries  — "Thorough." Molougney would like to offer you the Quality
+                     Assurance role. It has been vacant since 1999.
+   20 discoveries  — "Exhaustive." There is more. There is always more.
+
+  REFERENCE: Molougney's QA department has been vacant since 1999 — the year
+  NenjacOS ME shipped. Both facts are stated separately elsewhere in the OS
+  (Bezel > About credits, and the release history) and are never connected
+  out loud.
+
+================================================================================
+  UNLOCK KEYS (for reference when adding new eggs)
+================================================================================
+
+  nenjac_code                sun_orb                    clock_314
+  starr_password             typed_truncheon            clock_dinner
+  typed_nerd                 backtalk_please            clock_deegs
+  backtalk_chief             backtalk_starr             backtalk_deegs
+  backtalk_nerd              backtalk_truncheon         backtalk_matrix
+  redroom                    file_1996                  file_do_not_open
+  ran_the_exe                sandbar_green              abacus_div_zero
+  abacus_negative_root       vitals_kill_truncheon      vitals_unknown_device
+  vitals_disable_watchdog    truncheon_uninstall_attempt
+  depot_uninstall_truncheon  chroma_reduced_mode        shoort_60
+  shoort_100                 wallpaper_vault            web_thetruth
+  web_starrpower             bezel_credits              minefield_win_*
+  solitude_win               burgerrun_40               coptag_30
+  account_starr
+
+================================================================================
+  IDEAS NOT YET IMPLEMENTED
+================================================================================
+
+  - Neen's telepathy: a notification with no sender and no text that only
+    appears if the system has been idle for a long time.
+  - Rocco: a Blabber channel where every message is "(grunt)" and Lorenzo
+    translates each one, at length.
+  - NenjacOS ME: a recoverable installer on D: that, if run, degrades the
+    whole OS for 30 seconds before Molougney Legal intervenes.
+  - Igor Smith's van: parked in a desktop wallpaper. Slightly closer each
+    session. Never acknowledged by anything.
+  - The Principal: a yearbook photo in a system folder that is present in the
+    file listing but returns "file not found" when opened, tying to
+    thetruth.nj FACT 4 and Deegs's line "you remember our principal, right?" /
+    "…No…?" / "Exactly. Nobody cares."
+
+================================================================================
+  END OF REGISTRY
+================================================================================

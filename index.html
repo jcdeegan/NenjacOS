@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="bluefield">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>NenjacOS 7 &ldquo;Bluefield&rdquo;</title>
+<meta name="description" content="NenjacOS — an operating system from the Nenjac Universe. Molougney Microsystems. One Step Ahead.">
+
+<link rel="stylesheet" href="src/css/tokens.css">
+<link rel="stylesheet" href="src/css/controls.css">
+<link rel="stylesheet" href="src/css/window.css">
+<link rel="stylesheet" href="src/css/shell.css">
+<link rel="stylesheet" href="src/css/apps.css">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%23ffd23d'/><circle cx='24' cy='24' r='9' fill='%23fff' opacity='.7'/></svg>">
+</head>
+<body>
+
+<div id="nj-root">
+
+  <!-- ============ DESKTOP ============ -->
+  <div id="nj-desktop">
+    <div id="nj-icons"></div>
+  </div>
+
+  <!-- ============ WINDOWS ============ -->
+  <div id="nj-windows"></div>
+
+  <!-- ============ LAUNCHER ============ -->
+  <div id="nj-launcher"></div>
+
+  <!-- ============ NOTIFICATIONS ============ -->
+  <div id="nj-notifications"></div>
+
+  <!-- ============ TASKBAR ============ -->
+  <div id="nj-taskbar">
+    <div id="nj-start" role="button" tabindex="0" aria-label="Open launcher">
+      <div class="orb"></div><span>nenjac</span>
+    </div>
+    <div id="nj-quicklaunch"></div>
+    <div id="nj-tasks"></div>
+    <div id="nj-tray"></div>
+    <div id="nj-clock"><div class="time">--:--</div><div class="date">---</div></div>
+    <div id="nj-showdesktop"></div>
+  </div>
+
+</div>
+
+<!-- ============ FULL-SCREEN LAYERS ============ -->
+
+<!-- POST / BIOS -->
+<div id="nj-boot"></div>
+
+<!-- Splash -->
+<div id="nj-splash">
+  <div class="bubbles"></div>
+  <div class="logo">
+    <div class="wordmark">nenjac<em>OS</em></div>
+    <div class="tagline">Bluefield</div>
+  </div>
+  <div class="loadwrap">
+    <div class="nj-progress"><div class="bar" style="width:0%"></div></div>
+    <div class="loadmsg"></div>
+  </div>
+  <div class="oem">Molougney Microsystems &nbsp;·&nbsp; One Step Ahead.&trade;</div>
+</div>
+
+<!-- Login -->
+<div id="nj-login">
+  <div class="lbar"></div>
+  <div class="lmid">
+    <div class="lleft">
+      <div class="wordmark">nenjac<em>OS</em></div>
+      <div class="hint">To begin, click your user name.</div>
+    </div>
+    <div class="lright"></div>
+  </div>
+  <div class="lfoot">
+    <div>Molougney Microsystems &nbsp;·&nbsp; NenjacOS 7 &ldquo;Bluefield&rdquo;</div>
+    <div>After you log on, you can add or change accounts in Bezel.</div>
+  </div>
+</div>
+
+<!-- Lock -->
+<div id="nj-lock"></div>
+
+<!-- Screensaver -->
+<div id="nj-screensaver"></div>
+
+<!-- Shutdown -->
+<div id="nj-shutdown"></div>
+
+<!-- Blue screen -->
+<div id="nj-bsod"></div>
+
+<textarea id="nj-clipboard-sink" aria-hidden="true" tabindex="-1"></textarea>
+
+<!-- ============================================================
+     SCRIPTS
+     Classic scripts (not modules) so NenjacOS runs from file://
+     as well as from a server. Load order matters.
+     ============================================================ -->
+
+<!-- data layer -->
+<script src="src/data/characters.js"></script>
+<script src="src/data/lore.js"></script>
+
+<!-- core -->
+<script src="src/core/kernel.js"></script>
+<script src="src/core/vfs.js"></script>
+<script src="src/core/wm.js"></script>
+<script src="src/core/registry.js"></script>
+<script src="src/core/ui.js"></script>
+<script src="src/core/users.js"></script>
+<script src="src/core/ambient.js"></script>
+
+<!-- world data -->
+<script src="src/data/social.js"></script>
+<script src="src/data/web.js"></script>
+
+<!-- applications -->
+<script src="src/apps/portfolio.js"></script>
+<script src="src/apps/jotter.js"></script>
+<script src="src/apps/foolscap.js"></script>
+<script src="src/apps/smudge.js"></script>
+<script src="src/apps/abacus.js"></script>
+<script src="src/apps/bezel.js"></script>
+<script src="src/apps/backtalk.js"></script>
+<script src="src/apps/vitals.js"></script>
+<script src="src/apps/depot.js"></script>
+<script src="src/apps/skylark.js"></script>
+<script src="src/apps/blabber.js"></script>
+<script src="src/apps/nenjigram.js"></script>
+<script src="src/apps/shoort.js"></script>
+<script src="src/apps/loudmouth.js"></script>
+<script src="src/apps/misc.js"></script>
+
+<!-- games -->
+<script src="src/games/minefield.js"></script>
+<script src="src/games/solitude.js"></script>
+<script src="src/games/burgerrun.js"></script>
+
+<!-- easter eggs, then boot -->
+<script src="src/core/eggs.js"></script>
+<script src="src/core/shell.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      N.shell.init();
+    } catch (err) {
+      console.error('[nenjac] fatal during boot', err);
+      document.body.innerHTML =
+        '<div style="font-family:Lucida Console,monospace;color:#cfe3f5;background:#0a4d9e;' +
+        'padding:8vh 10vw;height:100vh;font-size:14px;line-height:1.7">' +
+        '<div style="background:#fff;color:#0a4d9e;display:inline-block;padding:2px 12px;margin-bottom:24px">NenjacOS</div>' +
+        '<p>NenjacOS could not start.</p><p>*** STOP: BOOT_FAILURE</p><p>' +
+        String(err && err.message || err).replace(/[<>&]/g, '') + '</p>' +
+        '<p style="margin-top:30px;opacity:.8">Molougney Microsystems has been notified and does not care.</p></div>';
+    }
+  });
+</script>
+</body>
+</html>
